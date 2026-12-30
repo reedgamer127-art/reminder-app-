@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor — Daily Prayer & Quran Reminder from Tushar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 2-Second Mecca & Madina Welcome Intro -->
+  <div class="intro-splash" id="intro-splash" role="status" aria-live="polite">
+    <div class="intro-overlay"></div>
+    <div class="intro-content">
+      <p class="intro-bismillah" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h2 class="intro-title">Assalam o Alaikum, Sufiya Ji</h2>
+      <p class="intro-subtitle">A warm daily reminder from Tushar</p>
+    </div>
+  </div>
+
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="crescent-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.5 5.5C15.6 6.1 10.2 11.9 10.2 19C10.2 26.5 16.3 32.5 23.8 32.5C26.5 32.5 29 31.7 31.1 30.3C28.9 33 25.5 34.7 21.7 34.7C14.7 34.7 9 29 9 22C9 15 14.7 9.3 21.7 9.3C22 9.3 22.2 9.3 22.5 9.3V5.5Z" fill="currentColor" opacity="0.22"/>
+            <path d="M21 4C13.8 4 8 9.8 8 17C8 24.2 13.8 30 21 30C24.4 30 27.5 28.7 29.8 26.5C27.1 27.9 23.9 28.2 20.8 27.1C15.6 25.2 12.6 19.6 14 14.2C15.1 10 18.4 6.9 22.4 5.9C21.9 4.7 21.5 4 21 4Z" fill="currentColor"/>
+            <circle cx="26.5" cy="10.5" r="2" fill="#C9A24D"/>
+          </svg>
+        </div>
+        <div>
+          <p class="from-tushar" id="welcome-greeting">Assalam o Alaikum, Sufiya ji • From Tushar</p>
+          <h1 class="app-title">Noor <span class="title-sub">— Salah, Quran &amp; Daily Notes</span></h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="date-pill" id="live-date-pill">
+          <span class="gregorian-date" id="header-gregorian">Loading date...</span>
+          <span class="hijri-date" id="header-hijri">Hijri date loading...</span>
+        </div>
+        <button class="btn btn-outline" id="btn-notifications" type="button">
+          <span class="notif-dot" id="notif-status-dot"></span>
+          <span id="notif-btn-label">Enable Reminders</span>
+        </button>
+        <button class="btn btn-ghost" id="btn-open-settings" type="button" title="Location &amp; Settings">
+          ⚙ Settings
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Permission / Status Banner -->
+  <section class="notif-banner container" id="notif-banner" hidden>
+    <div class="notif-banner-content">
+      <div>
+        <strong>Turn on gentle notifications</strong>
+        <p>Allow browser notifications so I can remind you at prayer times, custom note times, and at the end of the day if anything was missed.</p>
+      </div>
+      <div class="notif-banner-actions">
+        <button class="btn btn-primary" id="btn-banner-allow" type="button">Allow Notifications</button>
+        <button class="btn btn-ghost" id="btn-banner-dismiss" type="button">Later</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-layout">
+    <!-- Left Column: Selected Day's Checklist (Prayers, Morning Quran, Custom Notes, End-of-Day) -->
+    <div class="primary-column">
+      <!-- Selected Date Bar + Progress -->
+      <section class="card day-overview-card">
+        <div class="day-overview-top">
+          <div>
+            <span class="eyebrow" id="selected-day-badge">Today</span>
+            <h2 class="selected-date-heading" id="selected-date-heading">—</h2>
+            <p class="location-subtitle" id="location-subtitle">Fetching prayer timings...</p>
+          </div>
+          <div class="progress-ring-wrap">
+            <div class="progress-text">
+              <span class="progress-count" id="day-progress-count">0/6</span>
+              <span class="progress-label">Deen Done</span>
+            </div>
+          </div>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="day-progress-fill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Morning Holy Quran Reading -->
+      <section class="card quran-card" id="quran-section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Every Morning</span>
+            <h3>Holy Quran Reading</h3>
+          </div>
+          <span class="time-chip" id="quran-target-time-chip">Morning • 06:30 AM</span>
+        </div>
+
+        <label class="task-row quran-task-row" for="chk-quran">
+          <input type="checkbox" id="chk-quran" class="task-checkbox" />
+          <span class="custom-check" aria-hidden="true"></span>
+          <div class="task-info">
+            <span class="task-title">Read the Holy Quran today</span>
+            <span class="task-meta" id="quran-status-meta">Start your morning with the words of Allah</span>
+          </div>
+          <span class="status-pill" id="quran-status-pill">Pending</span>
+        </label>
+
+        <div class="quran-note-row">
+          <input
+            type="text"
+            id="quran-reading-note"
+            class="input-field"
+            placeholder="Optional: Surah / pages read today..."
+          />
+          <button class="btn btn-secondary btn-sm" id="btn-save-quran-note" type="button">Save Note</button>
+        </div>
+      </section>
+
+      <!-- 5 Daily Prayers -->
+      <section class="card prayers-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Five Daily Prayers</span>
+            <h3>Salah Tracker</h3>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-timings" type="button">↻ Refresh Timings</button>
+        </div>
+
+        <div class="prayers-list" id="prayers-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Custom Reminders / Notes -->
+      <section class="card custom-notes-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Today's Temporary Schedule</span>
+            <h3>Custom Notes &amp; Reminders</h3>
+          </div>
+          <span class="saved-badge temp-badge" title="Temporary for today only — clears when the day ends">⏳ Today Only</span>
+        </div>
+
+        <form class="add-note-form" id="add-note-form">
+          <div class="form-row">
+            <input
+              type="text"
+              id="custom-note-text"
+              class="input-field"
+              placeholder="Add a custom reminder (e.g., Morning Dhikr, Drink water)..."
+              required
+            />
+          </div>
+          <div class="form-row form-row-split">
+            <div class="field-group">
+              <label for="custom-note-time">Time of Day</label>
+              <input type="time" id="custom-note-time" class="input-field" value="10:00" required />
+            </div>
+            <div class="field-group">
+              <label for="custom-note-category">Category</label>
+              <select id="custom-note-category" class="input-field">
+                <option value="Deen">Deen &amp; Dhikr</option>
+                <option value="Personal">Personal</option>
+                <option value="Health">Health &amp; Care</option>
+                <option value="Study">Study / Work</option>
+                <option value="Tushar">From / For Tushar</option>
+              </select>
+            </div>
+            <div class="field-group field-group-btn">
+              <button type="submit" class="btn btn-primary">+ Add Note</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="custom-notes-list" id="custom-notes-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- End of Day Reflection & Quranic Motivation -->
+      <section class="card eod-card" id="eod-section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">End-of-Day Check-In</span>
+            <h3>Done for the Day &amp; Nightly Motivation</h3>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-done-for-day" type="button">Done for the Day ✓</button>
+        </div>
+        <div id="eod-inline-summary" class="eod-inline-summary">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Calendar, Permanent Stats & Quick Actions -->
+    <aside class="sidebar-column">
+      <!-- Permanent Stats -->
+      <section class="card stats-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Your Journey</span>
+            <h3>Permanent Record</h3>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-total-prayers">0</span>
+            <span class="stat-label">Prayers Logged</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-total-quran">0</span>
+            <span class="stat-label">Quran Mornings</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-total-notes">0</span>
+            <span class="stat-label">Custom Notes Done</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-streak">0d</span>
+            <span class="stat-label">Active Streak</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly Calendar -->
+      <section class="card calendar-card">
+        <div class="calendar-header">
+          <button class="btn btn-ghost btn-sm" id="btn-prev-month" type="button" aria-label="Previous month">◀</button>
+          <h3 id="calendar-month-label">Month Year</h3>
+          <button class="btn btn-ghost btn-sm" id="btn-next-month" type="button" aria-label="Next month">▶</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- Populated by JS -->
+        </div>
+        <div class="calendar-legend">
+          <span><i class="dot dot-full"></i> All Deen Done</span>
+          <span><i class="dot dot-partial"></i> Partial</span>
+          <span><i class="dot dot-missed"></i> Missed</span>
+          <span><i class="dot dot-note"></i> Has Notes</span>
+        </div>
+        <button class="btn btn-outline btn-full" id="btn-jump-today" type="button">Jump to Today</button>
+      </section>
+
+      <!-- Monthly Rating & Report -->
+      <section class="card monthly-rating-card" id="monthly-rating-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow" id="monthly-rating-eyebrow">Monthly Evaluation</span>
+            <h3 id="monthly-rating-title">Monthly Rating</h3>
+          </div>
+          <span class="rating-badge" id="monthly-rating-badge">—</span>
+        </div>
+        <div class="monthly-stars" id="monthly-stars" aria-label="Monthly Star Rating">★★★★★</div>
+        <p class="monthly-score-line" id="monthly-score-line">Calculating monthly readings...</p>
+        <div class="monthly-breakdown" id="monthly-breakdown">
+          <!-- Populated by JS -->
+        </div>
+        <p class="monthly-tushar-note" id="monthly-tushar-note"></p>
+      </section>
+
+      <!-- Love Note & Backup -->
+      <section class="card tushar-note-card">
+        <p class="arabic-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="tushar-message" id="sidebar-tushar-message">
+          "May every prayer bring peace to your heart and every morning with the Quran bring light to your day. Nothing you do is ever lost. — Tushar"
+        </p>
+        <div class="backup-actions">
+          <button class="btn btn-ghost btn-sm" id="btn-test-notif" type="button">🔔 Test Notification</button>
+          <button class="btn btn-ghost btn-sm" id="btn-export-history" type="button">⬇ Backup History</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- End-of-Day Reflection Modal -->
+  <div class="modal-backdrop" id="eod-modal" hidden>
+    <div class="modal-card eod-modal-card" role="dialog" aria-modal="true" aria-labelledby="eod-modal-title">
+      <button class="modal-close" id="btn-close-eod" type="button" aria-label="Close">✕</button>
+      <span class="eyebrow">End-of-Day Reminder from Tushar</span>
+      <h2 id="eod-modal-title">Daily Reflection</h2>
+      <div id="eod-modal-body">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-start-next-day" type="button" style="color: var(--emerald-900); border-color: var(--border-soft);">Start Fresh Next Day →</button>
+        <button class="btn btn-primary" id="btn-eod-ack" type="button">InshaAllah, Tomorrow Will Be Better</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <button class="modal-close" id="btn-close-settings" type="button" aria-label="Close">✕</button>
+      <span class="eyebrow">Personalize</span>
+      <h2 id="settings-modal-title">Location, Timings &amp; Reminders</h2>
+      <form id="settings-form" class="settings-form">
+        <div class="field-group">
+          <label for="set-name">Her Name (shown in greeting)</label>
+          <input type="text" id="set-name" class="input-field" placeholder="e.g., Ayesha, My Love" />
+        </div>
+        <div class="form-row form-row-split">
+          <div class="field-group">
+            <label for="set-city">City</label>
+            <input type="text" id="set-city" class="input-field" placeholder="e.g., Mumbai, London, Dubai" required />
+          </div>
+          <div class="field-group">
+            <label for="set-country">Country</label>
+            <input type="text" id="set-country" class="input-field" placeholder="e.g., India, UK, UAE" required />
+          </div>
+        </div>
+        <div class="form-row form-row-split">
+          <div class="field-group">
+            <label for="set-method">Calculation Method</label>
+            <select id="set-method" class="input-field">
+              <option value="1">Karachi (University of Islamic Sciences)</option>
+              <option value="2">ISNA (North America)</option>
+              <option value="3">Muslim World League (MWL)</option>
+              <option value="4">Umm Al-Qura, Makkah</option>
+              <option value="5">Egyptian General Authority</option>
+              <option value="8">Gulf Region</option>
+              <option value="11">Singapore (MUIS)</option>
+              <option value="13">Turkey (Diyanet)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="set-school">Asr Juristic School</label>
+            <select id="set-school" class="input-field">
+              <option value="0">Standard (Shafi / Maliki / Hanbali)</option>
+              <option value="1">Hanafi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row form-row-split">
+          <div class="field-group">
+            <label for="set-quran-time">Morning Quran Reminder Time</label>
+            <input type="time" id="set-quran-time" class="input-field" value="06:30" />
+          </div>
+          <div class="field-group">
+            <label for="set-eod-time">End-of-Day Summary Time</label>
+            <input type="time" id="set-eod-time" class="input-field" value="21:30" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
